@@ -57,22 +57,44 @@
                 <span class="frame-tag"><i class="fa-solid fa-heart"></i> Heart &amp; Home</span>
                 <p class="frame-quote">I am soo grateful for the love we share, and I look forward to a lifetime of making memories with you babe. You are my heart, my home and my greatest adventure. Thank you for making life soo much sweeter</p>
             </div>
+
+            <div class="framed-note">
+                <span class="frame-tag"><i class="fa-solid fa-sparkles"></i> Little Things I Notice</span>
+                <p class="frame-quote">Edit this with the small everyday details you love noticing about her.</p>
+            </div>
         </section>
 
-        <!-- Action / WhatsApp Tile -->
+        <!-- Month Two Wish List Tile -->
+        <section class="tile wishlist-tile">
+            <span class="section-tag"><i class="fa-solid fa-list-check"></i> Month Two Wish List</span>
+            <h2>Things to Do Next</h2>
+            <ul class="wish-list">
+                <li><i class="fa-regular fa-circle-check"></i> Edit this with a fun hangout or movie date idea</li>
+                <li><i class="fa-regular fa-circle-check"></i> Edit this with a long call or shared playlist</li>
+                <li><i class="fa-regular fa-circle-check"></i> Edit this with another memory you want to make</li>
+            </ul>
+        </section>
+
+        <!-- Action / WhatsApp & Copy Tile -->
         <section class="tile action-tile">
             <div>
                 <h3>Happy 1st Month</h3>
-                <p>Send a quick note back on WhatsApp whenever you're ready.</p>
+                <p>Copy a quick note or open WhatsApp whenever you're ready.</p>
             </div>
-            <a href="https://wa.me/2349077791032?text=Happy%20one%20month%20anniversary%20to%20us%20%E2%9D%A4%EF%B8%8F%E2%9C%A8" class="wa-btn">
-                <i class="fa-brands fa-whatsapp"></i> Open Chat
-            </a>
+            <div class="action-buttons">
+                <button type="button" class="copy-btn" id="copyNoteBtn" onclick="copyAnniversaryNote()">
+                    <i class="fa-regular fa-copy"></i> <span id="copyBtnText">Copy Note</span>
+                </button>
+                <a href="https://wa.me/2349077791032?text=Happy%20one%20month%20anniversary%20to%20us%20%E2%9D%A4%EF%B8%8F%E2%9C%A8" class="wa-btn">
+                    <i class="fa-brands fa-whatsapp"></i> Open Chat
+                </a>
+            </div>
         </section>
     </main>
 
     <script>
         const START_DATE = new Date('2026-11-22T00:00:00');
+        const NOTE_TO_COPY = 'Happy one month anniversary to us ❤️✨ Here is to many more days together.';
 
         function pad(n) {
             return String(n).padStart(2, '0');
@@ -96,6 +118,29 @@
 
         updateCounter();
         setInterval(updateCounter, 1000);
+
+        function copyAnniversaryNote() {
+            const btnText = document.getElementById('copyBtnText');
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(NOTE_TO_COPY).then(() => {
+                    btnText.textContent = 'Copied!';
+                    setTimeout(() => { btnText.textContent = 'Copy Note'; }, 2000);
+                }).catch(() => fallbackCopy(btnText));
+            } else {
+                fallbackCopy(btnText);
+            }
+        }
+
+        function fallbackCopy(btnText) {
+            const temp = document.createElement('textarea');
+            temp.value = NOTE_TO_COPY;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            btnText.textContent = 'Copied!';
+            setTimeout(() => { btnText.textContent = 'Copy Note'; }, 2000);
+        }
     </script>
 </body>
 </html>
