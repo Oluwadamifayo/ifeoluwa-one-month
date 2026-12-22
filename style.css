@@ -145,57 +145,23 @@ body {
     font-weight: 600;
 }
 
-/* Separated Tabs Tile */
-.tabs-tile {
-    padding: 16px;
-}
-
-.tabs-bar {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-}
-
-.tab-btn {
-    flex: 1;
-    min-width: 100px;
-    border: 1px solid var(--tile-border);
-    background: var(--bg);
-    color: var(--text-muted);
-    padding: 11px 14px;
-    border-radius: 14px;
-    font-family: inherit;
-    font-size: 0.86rem;
-    font-weight: 600;
-    cursor: pointer;
+/* Standalone Story Tiles */
+.section-tag {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
     gap: 6px;
-    transition: all 0.2s ease;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    padding: 6px 14px;
+    border-radius: 50px;
+    margin-bottom: 14px;
 }
 
-.tab-btn.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #ffffff;
-}
-
-.tab-panel {
-    display: none;
-    animation: fadeSlide 0.3s ease;
-}
-
-.tab-panel.active {
-    display: block;
-}
-
-@keyframes fadeSlide {
-    from { opacity: 0; transform: translateY(6px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-.tab-panel h2 {
+.story-tile h2 {
     font-family: 'Instrument Serif', serif;
     font-size: 2rem;
     font-weight: 400;
@@ -203,7 +169,7 @@ body {
     margin-bottom: 8px;
 }
 
-.tab-panel p {
+.story-tile p {
     font-size: 0.96rem;
     color: var(--text-muted);
     line-height: 1.7;
@@ -219,6 +185,7 @@ body {
     outline: 3px double rgba(140, 29, 61, 0.28);
     outline-offset: -8px;
     text-align: center;
+    margin-top: 4px;
 }
 
 .frame-tag {
@@ -285,7 +252,6 @@ body {
     .hero-tile h1 { font-size: 2.7rem; }
     .time-unit span { font-size: 1.75rem; }
     .tile { padding: 22px 18px; }
-    .tabs-tile { padding: 14px; }
     .frame-quote { font-size: 1.28rem; }
     .action-tile { flex-direction: column; align-items: stretch; text-align: center; }
     .wa-btn { justify-content: center; }
