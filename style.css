@@ -219,65 +219,61 @@ body {
     margin-bottom: 14px;
 }
 
-/* Action Tile */
-.action-tile {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    flex-wrap: wrap;
-}
-
+/* Response & WhatsApp Tile */
 .action-tile h3 {
     font-family: 'Instrument Serif', serif;
-    font-size: 1.65rem;
+    font-size: 1.75rem;
     font-weight: 400;
-    margin-bottom: 2px;
+    margin-bottom: 4px;
 }
 
 .action-tile p {
-    font-size: 0.88rem;
-    color: var(--text-muted);
-}
-
-.action-buttons {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
-.copy-btn {
-    border: 1px solid var(--tile-border);
-    background: var(--accent-soft);
-    color: var(--accent);
-    font-family: inherit;
-    padding: 13px 18px;
-    border-radius: 50px;
     font-size: 0.9rem;
-    font-weight: 600;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    transition: transform 0.2s ease, opacity 0.2s ease;
+    color: var(--text-muted);
+    margin-bottom: 14px;
 }
 
-.copy-btn:hover {
-    transform: translateY(-2px);
-    opacity: 0.92;
+.response-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.response-input {
+    width: 100%;
+    border: 1px solid #d4a5b2;
+    background: #fffaf8;
+    color: var(--text-main);
+    border-radius: 16px;
+    padding: 14px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    resize: vertical;
+    min-height: 110px;
+}
+
+.response-input:focus {
+    outline: 2px solid rgba(140, 29, 61, 0.35);
+    border-color: var(--accent);
 }
 
 .wa-btn {
+    border: none;
+    cursor: pointer;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
     background: var(--accent);
     color: #ffffff;
     text-decoration: none;
-    padding: 13px 22px;
+    padding: 14px 24px;
     border-radius: 50px;
-    font-size: 0.9rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem;
     font-weight: 600;
+    align-self: flex-start;
     transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
@@ -291,7 +287,5 @@ body {
     .time-unit span { font-size: 1.75rem; }
     .tile { padding: 22px 18px; }
     .frame-quote { font-size: 1.28rem; }
-    .action-tile { flex-direction: column; align-items: stretch; text-align: center; }
-    .action-buttons { flex-direction: column; }
-    .copy-btn, .wa-btn { justify-content: center; }
+    .wa-btn { width: 100%; }
 }

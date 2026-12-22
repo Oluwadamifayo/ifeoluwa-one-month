@@ -74,26 +74,28 @@
             </div>
         </section>
 
-        <!-- Action / WhatsApp & Copy Tile -->
+        <!-- Response & WhatsApp Tile -->
         <section class="tile action-tile">
-            <div>
-                <h3>Happy 1st Month</h3>
-                <p>Copy a quick note or open WhatsApp whenever you're ready.</p>
-            </div>
-            <div class="action-buttons">
-                <button type="button" class="copy-btn" id="copyNoteBtn" onclick="copyAnniversaryNote()">
-                    <i class="fa-regular fa-copy"></i> <span id="copyBtnText">Copy Note</span>
+            <h3>Your Response</h3>
+            <p>Write what you feel and your response to what you have read so far.</p>
+            <form class="response-form" onsubmit="sendToWhatsApp(event)">
+                <textarea
+                    id="herResponse"
+                    class="response-input"
+                    rows="4"
+                    placeholder="Type how this made you feel and your response here..."
+                    required
+                ></textarea>
+                <button type="submit" class="wa-btn">
+                    <i class="fa-brands fa-whatsapp"></i> Send to WhatsApp
                 </button>
-                <a href="https://wa.me/2349077791032?text=Happy%20one%20month%20anniversary%20to%20us%20%E2%9D%A4%EF%B8%8F%E2%9C%A8" class="wa-btn">
-                    <i class="fa-brands fa-whatsapp"></i> Open Chat
-                </a>
-            </div>
+            </form>
         </section>
     </main>
 
     <script>
         const START_DATE = new Date('2026-11-22T00:00:00');
-        const NOTE_TO_COPY = 'Happy one month anniversary to us ❤️✨ Here is to many more days together.';
+        const WHATSAPP_NUMBER = '2349077791032';
 
         function pad(n) {
             return String(n).padStart(2, '0');
@@ -118,27 +120,15 @@
         updateCounter();
         setInterval(updateCounter, 1000);
 
-        function copyAnniversaryNote() {
-            const btnText = document.getElementById('copyBtnText');
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(NOTE_TO_COPY).then(() => {
-                    btnText.textContent = 'Copied!';
-                    setTimeout(() => { btnText.textContent = 'Copy Note'; }, 2000);
-                }).catch(() => fallbackCopy(btnText));
-            } else {
-                fallbackCopy(btnText);
-            }
-        }
+        function sendToWhatsApp(event) {
+            event.preventDefault();
+            const textarea = document.getElementById('herResponse');
+            const text = textarea.value.trim();
+            if (!text) return;
 
-        function fallbackCopy(btnText) {
-            const temp = document.createElement('textarea');
-            temp.value = NOTE_TO_COPY;
-            document.body.appendChild(temp);
-            temp.select();
-            document.execCommand('copy');
-            document.body.removeChild(temp);
-            btnText.textContent = 'Copied!';
-            setTimeout(() => { btnText.textContent = 'Copy Note'; }, 2000);
+            const message = `One Month Response:\n${text}`;
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
         }
     </script>
 </body>
