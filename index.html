@@ -15,7 +15,7 @@
 
     <main class="bento-wrapper">
         <!-- Hero Tile -->
-        <section class="tile hero-tile">
+        <section class="tile hero-tile" id="heroSection">
             <span class="badge">Chapter 01 • One Month</span>
             <h1>With Ifeoluwa</h1>
             <p class="subtitle">Beauty, Awelewa — celebrating thirty days of great conversations, calls, and shared memories.</p>
@@ -75,7 +75,7 @@
         </section>
 
         <!-- Response & WhatsApp Tile -->
-        <section class="tile action-tile">
+        <section class="tile action-tile" id="responseSection">
             <h3>Your Response</h3>
             <p>Write what you feel and your response to what you have read so far.</p>
             <form class="response-form" onsubmit="sendToWhatsApp(event)">
@@ -92,6 +92,20 @@
             </form>
         </section>
     </main>
+
+    <!-- Scrollable Pop-Up Layout -->
+    <aside class="scroll-popup" id="scrollPopup" aria-live="polite">
+        <div class="popup-content">
+            <span class="popup-pill"><i class="fa-solid fa-sparkles"></i> One Month</span>
+            <p class="popup-text">Ready to share your thoughts?</p>
+        </div>
+        <div class="popup-actions">
+            <a href="#responseSection" class="popup-jump-btn" onclick="focusResponseBox(event)">Write Reply</a>
+            <button type="button" class="popup-close-btn" aria-label="Close pop-up" onclick="dismissPopup()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+    </aside>
 
     <script>
         const START_DATE = new Date('2026-11-22T00:00:00');
@@ -128,6 +142,54 @@
 
             const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
             window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        // Scroll-up and scroll-down pop-up behavior
+        const popup = document.getElementById('scrollPopup');
+        const heroSection = document.getElementById('heroSection');
+        let pastHero = false;
+        let lastScrollY = window.scrollY;
+        let dismissed = false;
+
+        const heroObserver = new IntersectionObserver(
+            (entries) => {
+                pastHero = !entries[0].isIntersecting;
+                syncPopupVisibility();
+            },
+            { threshold: 0.15 }
+        );
+        heroObserver.observe(heroSection);
+
+        function syncPopupVisibility() {
+            if (dismissed) {
+                popup.classList.remove('is-visible');
+                return;
+            }
+            const currentY = window.scrollY;
+            const scrollingUp = currentY < lastScrollY - 4;
+            const scrollingDown = currentY > lastScrollY + 4;
+
+            if (!pastHero || currentY < 140) {
+                popup.classList.remove('is-visible');
+            } else if (scrollingDown || scrollingUp) {
+                popup.classList.add('is-visible');
+            }
+            lastScrollY = currentY;
+        }
+
+        window.addEventListener('scroll', syncPopupVisibility, { passive: true });
+
+        function focusResponseBox(event) {
+            event.preventDefault();
+            const target = document.getElementById('responseSection');
+            const input = document.getElementById('herResponse');
+            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(() => input.focus({ preventScroll: true }), 450);
+        }
+
+        function dismissPopup() {
+            dismissed = true;
+            popup.classList.remove('is-visible');
         }
     </script>
 </body>
