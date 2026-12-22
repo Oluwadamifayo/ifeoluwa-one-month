@@ -206,6 +206,38 @@ body {
     line-height: 1.7;
 }
 
+/* Framed Quote Card */
+.framed-note {
+    position: relative;
+    background: linear-gradient(180deg, #fffaf8 0%, #f9eef1 100%);
+    border: 1px solid #d4a5b2;
+    border-radius: 18px;
+    padding: 26px 22px;
+    outline: 3px double rgba(140, 29, 61, 0.28);
+    outline-offset: -8px;
+    text-align: center;
+}
+
+.frame-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+}
+
+.frame-quote {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 1.48rem;
+    line-height: 1.45;
+    color: var(--text-main) !important;
+}
+
 /* Action Tile */
 .action-tile {
     display: flex;
@@ -250,6 +282,7 @@ body {
     .hero-tile h1 { font-size: 2.7rem; }
     .time-unit span { font-size: 1.75rem; }
     .tile { padding: 22px 18px; }
+    .frame-quote { font-size: 1.28rem; }
     .action-tile { flex-direction: column; align-items: stretch; text-align: center; }
     .wa-btn { justify-content: center; }
 }
