@@ -1,7 +1,7 @@
 :root {
     --bg: #f6f1ee;
-    --tile-bg: #ffffff;
-    --tile-border: #e5d8d3;
+    --tile-bg: rgba(255, 255, 255, 0.94);
+    --tile-border: rgba(212, 165, 178, 0.45);
     --accent: #8c1d3d;
     --accent-soft: #f5e6ea;
     --text-main: #23181b;
@@ -16,6 +16,14 @@
 
 body {
     background-color: var(--bg);
+    background-image:
+        radial-gradient(rgba(140, 29, 61, 0.08) 1px, transparent 1px),
+        radial-gradient(circle at 12% 18%, rgba(229, 152, 155, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 88% 22%, rgba(242, 213, 198, 0.42) 0%, transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(140, 29, 61, 0.12) 0%, transparent 50%),
+        linear-gradient(160deg, #fbf7f5 0%, #f3e8e5 52%, #efe1e4 100%);
+    background-size: 26px 26px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+    background-attachment: fixed;
     color: var(--text-main);
     font-family: 'DM Sans', sans-serif;
     min-height: 100vh;
@@ -35,10 +43,12 @@ body {
 
 .tile {
     background: var(--tile-bg);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     border: 1px solid var(--tile-border);
     border-radius: 24px;
     padding: 28px;
-    box-shadow: 0 10px 30px rgba(35, 24, 27, 0.04);
+    box-shadow: 0 12px 34px rgba(92, 20, 42, 0.06);
 }
 
 /* Hero Tile */
@@ -48,6 +58,7 @@ body {
     border: none;
     text-align: center;
     padding: 40px 24px;
+    box-shadow: 0 16px 38px rgba(43, 15, 24, 0.22);
 }
 
 .badge {
@@ -112,7 +123,8 @@ body {
 }
 
 .time-unit {
-    background: var(--bg);
+    background: #f8f2f0;
+    border: 1px solid rgba(229, 216, 211, 0.7);
     border-radius: 16px;
     padding: 16px 8px;
     text-align: center;
@@ -129,6 +141,7 @@ body {
 
 .time-unit.highlight-sec {
     background: var(--accent-soft);
+    border-color: rgba(140, 29, 61, 0.18);
 }
 
 .time-unit.highlight-sec span {
