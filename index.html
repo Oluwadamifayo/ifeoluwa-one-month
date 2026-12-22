@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One Month With Ifeoluwa ✨</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512' fill='%23e03150'><path d='M47.6 300.4L228.3 469.1c7.5 7 17.4 10.9 27.7 10.9s20.2-3.9 27.7-10.9L464.4 300.4c30.4-28.3 47.6-68 47.6-109.5v-5.8c0-69.9-50.5-129.5-119.4-141C347 36.5 300.6 51.4 268 84L256 96 244 84c-32.6-32.6-79-47.5-124.6-39.9C50.5 55.6 0 115.2 0 185.1v5.8c0 41.5 17.2 81.2 47.6 109.5z'/></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="ambient-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div id="floatingParticles"></div>
+    </div>
+
+    <main class="container">
+        <header class="hero reveal">
+            <div class="top-pill">
+                <i class="fa-solid fa-heart"></i> 1 Month Together
+            </div>
+            <h1 class="hero-title">Ifeoluwa ✨</h1>
+            <p class="hero-alias">Beauty, Awelewa</p>
+            <p class="hero-subtitle">Thirty days of calls, gists, laughter, and feeling lucky every single day. Here's to month one—and every month ahead.</p>
+
+            <div class="counter-box">
+                <div class="stat">
+                    <span id="daysCount">30</span>
+                    <small>Days</small>
+                </div>
+                <div class="stat">
+                    <span id="hoursCount">0</span>
+                    <small>Hours</small>
+                </div>
+                <div class="stat">
+                    <span id="minsCount">0</span>
+                    <small>Minutes</small>
+                </div>
+            </div>
+        </header>
+
+        <section class="section reveal delay-1">
+            <span class="section-label">Tap an Envelope to Read 💌</span>
+            <div class="cards-grid">
+                <div class="envelope-card" onclick="openLetter('m1')">
+                    <div class="envelope-icon-wrap">
+                        <i class="fa-solid fa-envelope-open-text card-icon"></i>
+                        <span class="tap-badge"><i class="fa-solid fa-hand-pointer"></i> Open</span>
+                    </div>
+                    <h3>Favorite Moments</h3>
+                    <p class="preview-text">Edit this preview and add your favorite memory from this first month...</p>
+                </div>
+
+                <div class="envelope-card" onclick="openLetter('m2')">
+                    <div class="envelope-icon-wrap">
+                        <i class="fa-solid fa-envelope-open-text card-icon"></i>
+                        <span class="tap-badge"><i class="fa-solid fa-hand-pointer"></i> Open</span>
+                    </div>
+                    <h3>What I Love Most</h3>
+                    <p class="preview-text">Edit this preview with what stood out most to you over the last month...</p>
+                </div>
+
+                <div class="envelope-card" onclick="openLetter('m3')">
+                    <div class="envelope-icon-wrap">
+                        <i class="fa-solid fa-envelope-open-text card-icon"></i>
+                        <span class="tap-badge"><i class="fa-solid fa-hand-pointer"></i> Open</span>
+                    </div>
+                    <h3>Looking Ahead</h3>
+                    <p class="preview-text">Edit this preview with what you're excited for next...</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section reveal delay-2">
+            <div class="question-card">
+                <span class="q-badge">Happy 1st Month</span>
+                <h2>Here's to us, babe ❤️</h2>
+                <p class="q-subtext">Tap below to send me a quick note on WhatsApp.</p>
+                <div class="btn-group">
+                    <a href="https://wa.me/2349077791032?text=Happy%20one%20month%20anniversary%20to%20us%20%E2%9D%A4%EF%B8%8F%E2%9C%A8" class="btn-yes" style="text-decoration:none;">
+                        <i class="fa-brands fa-whatsapp"></i> Message Me on WhatsApp
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer reveal delay-3">
+            <p>1 Month With Ifeoluwa ✨</p>
+        </footer>
+    </main>
+
+    <div class="modal-overlay" id="m1">
+        <div class="modal-content">
+            <div class="modal-header">
+                <i class="fa-solid fa-sparkles"></i>
+                <h3>Favorite Moments</h3>
+                <button class="close-btn" onclick="closeLetter('m1')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <p>Write your favorite moment from this first month here.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="m2">
+        <div class="modal-content">
+            <div class="modal-header">
+                <i class="fa-solid fa-heart"></i>
+                <h3>What I Love Most</h3>
+                <button class="close-btn" onclick="closeLetter('m2')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <p>Write what you love most about her and being with her this past month.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="m3">
+        <div class="modal-content">
+            <div class="modal-header">
+                <i class="fa-solid fa-crown"></i>
+                <h3>Looking Ahead</h3>
+                <button class="close-btn" onclick="closeLetter('m3')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <p>Write what you're looking forward to for month two and beyond.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Set this to the exact date/time you two started dating
+        const START_DATE = new Date('2026-11-22T00:00:00');
+
+        function updateCounter() {
+            const now = new Date();
+            const diff = Math.max(0, now - START_DATE);
+            const totalMinutes = Math.floor(diff / 60000);
+            const days = Math.floor(totalMinutes / (60 * 24));
+            const hours = Math.floor((totalMinutes % (60 * 24)) / 60);
+            const mins = totalMinutes % 60;
+
+            document.getElementById('daysCount').textContent = days;
+            document.getElementById('hoursCount').textContent = hours;
+            document.getElementById('minsCount').textContent = mins;
+        }
+        updateCounter();
+        setInterval(updateCounter, 30000);
+
+        const particleContainer = document.getElementById('floatingParticles');
+        for (let i = 0; i < 18; i++) {
+            const spark = document.createElement('span');
+            spark.classList.add('spark');
+            spark.style.left = Math.random() * 100 + 'vw';
+            spark.style.animationDuration = (Math.random() * 6 + 6) + 's';
+            spark.style.animationDelay = (Math.random() * 5) + 's';
+            spark.style.width = spark.style.height = (Math.random() * 4 + 2) + 'px';
+            particleContainer.appendChild(spark);
+        }
+
+        function openLetter(id) {
+            document.getElementById(id).classList.add('active');
+            if (navigator.vibrate) navigator.vibrate(40);
+        }
+
+        function closeLetter(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        window.onclick = function(e) {
+            if (e.target.classList.contains('modal-overlay')) {
+                e.target.classList.remove('active');
+            }
+        }
+    </script>
+</body>
+</html>
