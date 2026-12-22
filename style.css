@@ -145,36 +145,6 @@ body {
     font-weight: 600;
 }
 
-/* Standalone Story Tiles */
-.section-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: var(--accent-soft);
-    color: var(--accent);
-    font-size: 0.74rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    padding: 6px 14px;
-    border-radius: 50px;
-    margin-bottom: 14px;
-}
-
-.story-tile h2 {
-    font-family: 'Instrument Serif', serif;
-    font-size: 2rem;
-    font-weight: 400;
-    color: var(--text-main);
-    margin-bottom: 8px;
-}
-
-.story-tile p {
-    font-size: 0.96rem;
-    color: var(--text-muted);
-    line-height: 1.7;
-}
-
 /* Framed Quote Card */
 .framed-note {
     position: relative;
@@ -185,7 +155,6 @@ body {
     outline: 3px double rgba(140, 29, 61, 0.28);
     outline-offset: -8px;
     text-align: center;
-    margin-top: 4px;
 }
 
 .frame-tag {
@@ -205,7 +174,7 @@ body {
     font-style: italic;
     font-size: 1.48rem;
     line-height: 1.45;
-    color: var(--text-main) !important;
+    color: var(--text-main);
 }
 
 /* Action Tile */
