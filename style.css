@@ -145,11 +145,14 @@ body {
     font-weight: 600;
 }
 
-/* Interactive Tabs Tile */
+/* Separated Tabs Tile */
+.tabs-tile {
+    padding: 16px;
+}
+
 .tabs-bar {
     display: flex;
     gap: 8px;
-    margin-bottom: 20px;
     flex-wrap: wrap;
 }
 
@@ -159,8 +162,8 @@ body {
     border: 1px solid var(--tile-border);
     background: var(--bg);
     color: var(--text-muted);
-    padding: 10px 14px;
-    border-radius: 12px;
+    padding: 11px 14px;
+    border-radius: 14px;
     font-family: inherit;
     font-size: 0.86rem;
     font-weight: 600;
@@ -282,6 +285,7 @@ body {
     .hero-tile h1 { font-size: 2.7rem; }
     .time-unit span { font-size: 1.75rem; }
     .tile { padding: 22px 18px; }
+    .tabs-tile { padding: 14px; }
     .frame-quote { font-size: 1.28rem; }
     .action-tile { flex-direction: column; align-items: stretch; text-align: center; }
     .wa-btn { justify-content: center; }
