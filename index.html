@@ -126,8 +126,7 @@
             const text = textarea.value.trim();
             if (!text) return;
 
-            const message = `One Month Response:\n${text}`;
-            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
             window.open(url, '_blank', 'noopener,noreferrer');
         }
     </script>
