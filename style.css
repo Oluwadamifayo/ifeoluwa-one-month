@@ -145,7 +145,13 @@ body {
     font-weight: 600;
 }
 
-/* Framed Quote Card */
+/* Story Tile & Framed Quote Cards */
+.story-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
 .framed-note {
     position: relative;
     background: linear-gradient(180deg, #fffaf8 0%, #f9eef1 100%);
